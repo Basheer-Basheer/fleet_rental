@@ -1,0 +1,16 @@
+[
+    {
+        "id": "95000823-592e-4033-9808-dc1e7db422ac",
+        "name": "basheer",
+        "phone": "0505172741",
+        "email": "basheer@gmail.com",
+        "status": "ACTIVE"
+    },
+    {
+        "id": "2ab7f038-a706-4fae-8901-be3027b14d3a",
+        "name": "osama",
+        "phone": "0505172217",
+        "email": "osma@hotmail.com",
+        "status": "ACTIVE"
+    }
+]

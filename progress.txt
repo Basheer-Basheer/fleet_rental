@@ -1,0 +1,1293 @@
+FLEET RENTAL MANAGEMENT SYSTEM
+==============================
+
+MAIN RULE:
+----------
+Do NOT move to the next phase until the current phase is:
+
+1. Implemented
+2. Tested
+3. Understood
+4. All tests are passing
+5. Marked as [DONE]
+
+The goal is NOT to finish quickly.
+
+The goal is to understand why every design decision exists.
+
+
+==================================================
+PHASE 0 - PROJECT SETUP
+==================================================
+
+[ DONE ] Create project folder: fleet_rental
+[ DONE ] Create virtual environment (.venv)
+[ DONE ] Activate virtual environment
+[ DONE ] Install pytest
+[ DONE ] Create requirements.txt
+[ DONE ] Create .gitignore
+[ DONE ] Create README.md
+[ DONE ] Create src/
+[ DONE ] Create tests/
+[ DONE ] Create data/
+[ DONE ] Create src/__init__.py
+
+Create an initial project structure.
+
+CONCEPTS:
+- Virtual Environment
+- Packages
+- Project Structure
+- requirements.txt
+- .gitignore
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 1 - CUSTOMER MODEL
+==================================================
+
+[ DONE ] Create customer.py
+[ DONE ] Create CustomerStatus Enum
+[ DONE ] Create Customer dataclass
+[ DONE ] Add UUID automatically
+[ DONE ] Add name
+[ DONE ] Add email
+[ DONE ] Add phone
+[ DONE ] Add status
+[ DONE ] Add validation
+[ DONE ] Create Customer tests
+[ DONE ] Test UUID generation
+[ DONE ] Test default status
+[ DONE ] Test valid Customer creation
+[ DONE ] Test invalid Customer data
+
+CONCEPTS:
+- Classes
+- Dataclasses
+- Enum
+- UUID
+- default_factory
+- Type Hints
+- Validation
+- pytest
+- assert
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 2 - VEHICLE ARCHITECTURE
+==================================================
+
+IMPORTANT:
+
+Vehicle will NOT be a normal concrete class.
+
+Vehicle will be an ABSTRACT BASE CLASS (ABC).
+
+Architecture:
+
+                    Vehicle (ABC)
+                         |
+             +-----------+-----------+
+             |           |           |
+             v           v           v
+            Car         SUV        Truck
+
+
+[ DONE ] Learn what ABC means
+[ DONE ] Learn what abstractmethod means
+[ DONE ] Understand why Vehicle should be abstract
+[ DONE ] Create Vehicle as an ABC
+[ DONE ] Add common Vehicle fields
+[ DONE ] Add UUID
+[ DONE ] Add manufacturer
+[ DONE ] Add model
+[ DONE ] Add rate
+[ DONE ] Add status
+[ DONE ] Add common Vehicle behavior
+[ DONE ] Define at least one abstract method
+[ DONE ] Understand why Vehicle itself should not necessarily be instantiated
+
+
+CONCEPTS:
+- ABC
+- Abstract Base Class
+- abstractmethod
+- Inheritance
+- Abstraction
+- Dataclasses
+- Enum
+- UUID
+- Type Hints
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 3 - VEHICLE TYPES
+==================================================
+
+Create concrete Vehicle implementations.
+
+[ DONE ] Create Car(Vehicle)
+[ DONE ] Create SUV(Vehicle)
+[ DONE ] Create Truck(Vehicle)
+
+[ DONE ] Implement required abstract methods in Car
+[ DONE ] Implement required abstract methods in SUV
+[ DONE ] Implement required abstract methods in Truck
+
+[ DONE ] Add Car-specific behavior if needed
+[ DONE ] Add SUV-specific behavior if needed
+[ DONE ] Add Truck-specific behavior if needed
+
+[ DONE ] Test Car creation
+[ DONE ] Test SUV creation
+[ DONE ] Test Truck creation
+[ DONE ] Test inherited attributes
+[ DONE ] Test overridden behavior
+[ DONE ] Test polymorphism
+
+Example concept:
+
+vehicle: Vehicle
+
+vehicle = Car(...)
+vehicle = SUV(...)
+vehicle = Truck(...)
+
+The same interface should work with different implementations.
+
+CONCEPTS:
+- Inheritance
+- Method overriding
+- Polymorphism
+- ABC
+- abstractmethod
+- super()
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 4 - VEHICLE BUSINESS RULES
+==================================================
+
+[ DONE ] Define VehicleStatus
+[ DONE ] AVAILABLE
+[ DONE ] RENTED
+[ DONE ] MAINTENANCE
+[ DONE ] NOT_AVAILABLE
+
+[ DONE ] Define VehicleType if needed
+[ DONE ] Add validation for rate
+[ DONE ] Add validation for manufacturer
+[ DONE ] Add validation for model
+[ DONE ] Define rules for changing Vehicle status
+[ DONE ] Prevent invalid status transitions where appropriate
+[ DONE ] Write tests for all important rules
+
+CONCEPTS:
+- Enums
+- Business Rules
+- Validation
+- Exceptions
+- pytest
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 5 - RENTAL MODEL
+==================================================
+
+[ DONE ] Create rental.py
+[ DONE ] Create RentalStatus Enum
+[ DONE ] Create Rental dataclass
+[ DONE ] Add UUID
+[ DONE ] Add Customer
+[ DONE ] Add Vehicle
+[ DONE ] Add start_date
+[ DONE ] Add end_date
+[ DONE ] Add rental status
+[ DONE ] Add rental price
+
+Understand this relationship:
+
+Rental
+ |
+ +-- Customer
+ |
+ +-- Vehicle
+
+[ DONE ] Test Rental creation
+[ DONE ] Test Customer relationship
+[ DONE ] Test Vehicle relationship
+[ DONE ] Test default status
+[ DONE ] Test dates
+[ DONE ] Test price
+
+CONCEPTS:
+- Composition
+- Object relationships
+- Dataclasses
+- Enum
+- UUID
+- datetime
+- Type Hints
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 6 - CUSTOM EXCEPTIONS
+==================================================
+
+Create meaningful custom exceptions.
+
+[ DONE ] CustomerNotFoundError
+[ DONE ] VehicleNotFoundError
+[ DONE ] RentalNotFoundError
+[ DONE ] VehicleNotAvailableError
+[ DONE ] InvalidRentalDatesError
+[ DONE ] InvalidCustomerError
+[ DONE ] InvalidVehicleError
+[ DONE ] InvalidPaymentError
+[ DONE ] InvalidNotificationError
+
+[ DONE ] Understand when to use each exception
+[ DONE ] Use raise correctly
+[ DONE ] Use try/except only where appropriate
+[ DONE ] Test exceptions with pytest.raises()
+
+CONCEPTS:
+- Exception handling
+- raise
+- try/except
+- pytest.raises
+- Custom Exceptions
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 7 - VEHICLE SERVICE
+==================================================
+
+Create:
+
+VehicleService
+
+[ DONE ] Implement add_vehicle()
+[ DONE ] Implement get_vehicle()
+[ DONE ] Implement list_vehicles()
+[ DONE ] Implement remove_vehicle()
+[ DONE ] Implement change_vehicle_status()
+
+[ DONE ] Validate Vehicle existence
+[ DONE ] Raise correct exceptions
+[ DONE ] Write tests
+[ DONE ] Test successful operations
+[ DONE ] Test missing Vehicle
+[ DONE ] Test invalid operations
+
+IMPORTANT:
+
+VehicleService should work with Vehicle
+without depending on Car/SUV/Truck directly.
+
+CONCEPTS:
+- Service Layer
+- Business Logic
+- Polymorphism
+- Dependency Injection
+- Exceptions
+- pytest
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 8 - CUSTOMER SERVICE
+==================================================
+
+Create:
+
+CustomerService
+
+[ DONE ] Implement add_customer()
+[ DONE ] Implement get_customer()
+[ DONE ] Implement list_customers()
+[ DONE ] Implement remove_customer()
+
+[ DONE ] Validate Customer existence
+[ DONE ] Raise correct exceptions
+[ DONE ] Write tests
+[ DONE ] Test successful operations
+[ DONE ] Test missing Customer
+[ DONE ] Test invalid operations
+
+CONCEPTS:
+- Service Layer
+- Business Logic
+- Dependency Injection
+- Exceptions
+- pytest
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 9 - RENTAL SERVICE
+==================================================
+
+Create:
+
+RentalService
+
+Implement:
+
+[ DONE ] create_rental()
+[ DONE ] get_rental()
+[ DONE ] list_rentals()
+[ DONE ] return_vehicle()
+[ DONE ] cancel_rental()
+[ DONE ] calculate_price()
+
+Business Rules:
+
+[ DONE ] Customer must exist
+[ DONE ] Vehicle must exist
+[ DONE ] Vehicle must be AVAILABLE
+[ DONE ] Start date must be valid
+[ DONE ] End date must be after start date
+[ DONE ] Rental price must be calculated correctly
+[ DONE ] Vehicle status becomes RENTED
+[ DONE ] Returning vehicle changes status to AVAILABLE
+[ DONE ] Cancelling rental changes rental status
+
+[ DONE ] Test every business rule
+[ DONE ] Test successful rental
+[ DONE ] Test unavailable Vehicle
+[ DONE ] Test missing Customer
+[ DONE ] Test missing Vehicle
+[ DONE ] Test invalid dates
+[ DONE ] Test price calculation
+[ DONE ] Test return_vehicle()
+[ DONE ] Test cancel_rental()
+
+CONCEPTS:
+- Business Logic
+- Service Layer
+- Composition
+- datetime
+- Exceptions
+- pytest
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 10 - ABC VS PROTOCOL
+==================================================
+
+IMPORTANT LEARNING PHASE.
+
+Before continuing, understand the difference between:
+
+ABC:
+
+    class Vehicle(ABC)
+
+and:
+
+Protocol:
+
+    class Notification(Protocol)
+
+
+[ ] Understand ABC
+[ ] Understand abstractmethod
+[ ] Understand inheritance
+[ ] Understand method overriding
+[ ] Understand Protocol
+[ ] Understand Structural Typing
+[ ] Understand why Protocol does not require inheritance
+[ ] Understand why Vehicle uses ABC
+[ ] Understand why Notification uses Protocol
+
+Compare:
+
+Vehicle:
+
+    Vehicle (ABC)
+        |
+        +-- Car
+        +-- SUV
+        +-- Truck
+
+
+Notification:
+
+    Notification (Protocol)
+
+        Email
+        SMS
+        Push
+        WhatsApp
+
+
+Answer these questions before marking DONE:
+
+[ DONE ] Why is Vehicle an ABC?
+[ DONE ] Why can Car inherit from Vehicle?
+[ DONE ] Why is Notification a Protocol?
+[ DONE ] Why does EmailNotification not need to inherit from Notification?
+[ DONE ] What is Structural Typing?
+[ DONE ] What is the difference between ABC and Protocol?
+
+CONCEPTS:
+- ABC
+- Protocol
+- Structural Typing
+- Inheritance
+- Abstraction
+- Polymorphism
+
+----------------------------------------------
+STATUS: [DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 11 - REPOSITORY PROTOCOLS
+==================================================
+
+Create repository abstractions.
+
+[ DONE ] VehicleRepository Protocol
+[ DONE ] CustomerRepository Protocol
+[ DONE ] RentalRepository Protocol
+
+Define methods such as:
+
+[ DONE ] add()
+[ DONE ] get()
+[ DONE ] list()
+[ DONE ] delete()
+[ DONE ] update()
+
+[ DONE ] Understand why repositories are Protocols
+[ DONE ] Understand what Services depend on
+[ DONE ] Understand Dependency Inversion
+
+Architecture:
+
+Service
+   |
+   v
+Repository Protocol
+   |
+   v
+Concrete Repository
+
+CONCEPTS:
+- Protocol
+- Structural Typing
+- Repository Pattern
+- Dependency Inversion
+- Dependency Injection
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 12 - IN-MEMORY REPOSITORIES
+==================================================
+
+Create:
+
+[ DONE ] InMemoryVehicleRepository
+[ DONE ] InMemoryCustomerRepository
+[ DONE ] InMemoryRentalRepository
+
+[ DONE ] Implement add()
+[ DONE ] Implement get()
+[ DONE ] Implement list()
+[ DONE ] Implement delete()
+[ DONE ] Implement update()
+
+[ DONE ] Inject repositories into Services
+[ DONE ] Make Services depend on Repository Protocols
+[ DONE ] Write repository tests
+[ DONE ] Write service tests
+
+Architecture:
+
+VehicleService
+      |
+      v
+VehicleRepository
+      |
+      v
+InMemoryVehicleRepository
+
+CONCEPTS:
+- Repository Pattern
+- Protocol
+- Dependency Injection
+- Separation of Concerns
+- Mocking
+- pytest
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 13 - JSON PERSISTENCE
+==================================================
+
+Learn file persistence.
+
+[ DONE ] Learn open()
+[ DONE ] Learn json.load()
+[ DONE ] Learn json.dump()
+[ DONE ] Learn JSON serialization
+[ DONE ] Learn JSON deserialization
+
+Create:
+
+[ DONE ] JsonVehicleRepository
+[ DONE ] JsonCustomerRepository
+[ DONE ] JsonRentalRepository
+
+Create:
+
+[ DONE ] data/vehicles.json
+[ DONE ] data/customers.json
+[ DONE ] data/rentals.json
+
+[ DONE ] Save objects to JSON
+[ DONE ] Load objects from JSON
+[ DONE ] Handle missing files
+[ DONE ] Handle invalid JSON
+[ DONE ] Write tests
+
+CONCEPTS:
+- File I/O
+- JSON
+- Serialization
+- Deserialization
+- Repository Pattern
+- Error Handling
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 14 - NOTIFICATION SYSTEM
+==================================================
+
+Integrate the Notification System from the previous project.
+
+[ DONE ] Create Notification Protocol
+[ DONE ] EmailNotification
+[ DONE ] SMSNotification
+[ DONE ] PushNotification
+[ DONE ] WhatsAppNotification
+[ DONE ] NotificationService
+
+[ DONE ] Validate empty recipient
+[ DONE ] Validate empty message
+[ DONE ] Test all implementations
+[ DONE ] Test NotificationService
+[ DONE ] Use Mock
+[ DONE ] Test assert_called_once_with()
+[ DONE ] Test None dependency
+[ DONE ] Test new notification type
+
+IMPORTANT:
+
+Do NOT make NotificationService create
+Email/SMS/Push internally.
+
+Use Dependency Injection.
+
+CONCEPTS:
+- Protocol
+- Structural Typing
+- Polymorphism
+- Dependency Injection
+- Mock
+- unittest.mock
+- pytest
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 15 - PAYMENT SYSTEM
+==================================================
+
+Create:
+
+[ DONE ] Payment model
+[ DONE ] PaymentStatus Enum
+[ DONE ] PaymentMethod Enum
+[ DONE ] PaymentProcessor Protocol
+
+Create implementations:
+
+[ DONE ] CashPaymentProcessor
+[ DONE ] CardPaymentProcessor
+[ DONE ] FakePaymentProcessor
+
+Create:
+
+[ DONE ] PaymentService
+
+[ DONE ] Inject PaymentProcessor
+[ DONE ] Process payment
+[ DONE ] Handle successful payment
+[ DONE ] Handle failed payment
+[ DONE ] Create payment tests
+[ DONE ] Mock payment processor
+[ DONE ] Test successful payment
+[ DONE ] Test failed payment
+
+CONCEPTS:
+- Protocol
+- Polymorphism
+- Dependency Injection
+- Service Layer
+- Mocking
+- pytest
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 16 - COMPLETE RENTAL WORKFLOW
+==================================================
+
+Connect the major services.
+
+RentalService should be able to work with:
+
+[ DONE ] CustomerService / CustomerRepository
+[ DONE ] VehicleService / VehicleRepository
+[ DONE ] PaymentService
+[ DONE ] NotificationService
+[ DONE ] RentalRepository
+
+Complete workflow:
+
+Customer
+   |
+   v
+Create Rental
+   |
+   v
+Check Vehicle
+   |
+   v
+Calculate Price
+   |
+   v
+Process Payment
+   |
+   v
+Create Rental
+   |
+   v
+Change Vehicle Status
+   |
+   v
+Send Notification
+
+
+[ DONE ] Implement complete workflow
+[ DONE  ] Test successful workflow
+[ DONE  ] Test unavailable Vehicle
+[ DONE  ] Test invalid dates
+[ DONE  ] Test failed payment
+[ DONE  ] Test notification failure
+[ DONE  ] Test missing Customer
+[ DONE  ] Test missing Vehicle
+[ DONE  ] Mock external dependencies
+
+IMPORTANT:
+
+Do NOT create dependencies directly inside RentalService.
+
+Inject them.
+
+CONCEPTS:
+- Dependency Injection
+- Service Composition
+- Polymorphism
+- Mocking
+- Business Logic
+- Architecture
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 17 - ADVANCED PYTEST
+==================================================
+
+[ DONE ] Review pytest basics
+[ DONE ] Create fixtures
+[ DONE ] Use pytest.raises()
+[ DONE ] Use Mock
+[ DONE ] Use unittest.mock
+[ DONE ] Use parametrization
+[ DONE ] Parametrize validation tests
+[ DONE ] Parametrize Vehicle types
+[ DONE ] Parametrize Rental date cases
+[ DONE ] Parametrize Notification types
+[ DONE ] Improve test organization
+[ DONE ] Make all tests pass
+
+CONCEPTS:
+- pytest fixtures
+- pytest.raises
+- pytest.mark.parametrize
+- Mock
+- Test organization
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 18 - LOGGING
+==================================================
+
+Replace unnecessary print() statements.
+
+[ DONE ] Learn Python logging
+[ DONE ] Configure logger
+[ DONE ] INFO logs
+[ DONE ] WARNING logs
+[ DONE ] ERROR logs
+[ DONE ] Log Rental creation
+[ DONE ] Log Vehicle status changes
+[ DONE ] Log payments
+[ DONE ] Log notifications
+[ DONE ] Log errors
+[ DONE ] Create log file if appropriate
+
+CONCEPTS:
+- logging
+- log levels
+- debugging
+- production practices
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+   
+
+==================================================
+PHASE 19 - SQLITE DATABASE
+==================================================
+
+Learn SQLite.
+
+[ DONE ] Create database
+[ DONE ] Create customers table
+[ DONE ] Create vehicles table
+[ DONE ] Create rentals table
+[ DONE ] Create payments table
+[ DONE ] Add primary keys
+[ DONE ] Add foreign keys
+[ DONE ] Insert data
+[ DONE ] Select data
+[ DONE ] Update data
+[ DONE ] Delete data
+[ PENDING ] Use JOIN
+[ PENDING ] Use transactions
+[ DONE ] Connect Python to SQLite
+
+CONCEPTS:
+- SQL
+- SQLite
+- Database
+- Primary Keys
+- Foreign Keys
+- JOIN
+- Transactions
+
+----------------------------------------------
+STATUS: [ ]
+----------------------------------------------
+
+
+==================================================
+PHASE 20 - SQL REPOSITORIES
+==================================================
+
+Create:
+
+[ DONE ] SqlVehicleRepository
+[ DONE ] SqlCustomerRepository
+[ DONE ] SqlRentalRepository
+[ DONE ] SqlPaymentRepository
+
+[ DONE ] Implement Repository Protocols
+[ DONE ] Connect Services to SQL repositories
+[ DONE ] Verify Services do not need major changes
+[ DONE ] Compare InMemory vs JSON vs SQL repositories
+[ DONE ] Write repository tests
+
+Architecture:
+
+                    Service
+                       |
+                       v
+               Repository Protocol
+                       |
+        +--------------+--------------+
+        |              |              |
+        v              v              v
+    InMemory          JSON           SQLite
+
+CONCEPTS:
+- Repository Pattern
+- Protocol
+- Dependency Injection
+- Abstraction
+- Database Architecture
+- Dependency Inversion
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 21 - REPORTING
+==================================================
+
+Create:
+
+ReportService
+
+[ DONE ] Total rentals
+[ DONE ] Total revenue
+[ DONE ] Available Vehicles
+[ DONE ] Rented Vehicles
+[ DONE ] Vehicles in maintenance
+[ DONE ] Most rented Vehicle
+[ DONE ] Most active Customer
+[ DONE ] Revenue by month
+[ DONE ] Revenue by Vehicle type
+
+[ DONE ] Write tests for reports
+
+CONCEPTS:
+- Data aggregation
+- collections
+- datetime
+- Business Reporting
+
+----------------------------------------------
+STATUS: [ DONE ]
+----------------------------------------------
+
+
+==================================================
+PHASE 22 - CLI APPLICATION
+==================================================
+
+Create:
+
+main.py
+
+Menu:
+
+==============================
+       FLEET RENTAL SYSTEM
+==============================
+
+1. Customers
+2. Vehicles
+3. Rentals
+4. Payments
+5. Notifications
+6. Reports
+7. Exit
+
+[ ] Customer menu
+[ ] Vehicle menu
+[ ] Rental menu
+[ ] Payment menu
+[ ] Notification flow
+[ ] Reports menu
+[ ] Exit
+[ ] Handle invalid input
+[ ] Handle application errors
+[ ] Keep business logic OUT of main.py
+[ ] Test important CLI workflows
+
+CONCEPTS:
+- Application Layer
+- User Input
+- Error Handling
+- Separation of Concerns
+- Architecture
+
+----------------------------------------------
+STATUS: [ ]
+----------------------------------------------
+
+
+==================================================
+PHASE 23 - CODE QUALITY
+==================================================
+
+[ ] Review type hints
+[ ] Review naming
+[ ] Remove duplicated code
+[ ] Remove unused imports
+[ ] Remove unused variables
+[ ] Fix spelling mistakes
+[ ] Add useful docstrings
+[ ] Improve exception messages
+[ ] Check circular imports
+[ ] Check package structure
+[ ] Review imports
+[ ] Run pytest
+[ ] Run mypy if configured
+[ ] Review requirements.txt
+[ ] Review .gitignore
+[ ] Update README.md
+
+CONCEPTS:
+- Clean Code
+- Type Checking
+- Refactoring
+- Project Organization
+
+----------------------------------------------
+STATUS: [ ]
+----------------------------------------------
+
+
+==================================================
+PHASE 24 - FINAL TESTING
+==================================================
+
+[ ] Run complete pytest suite
+
+Test:
+
+[ ] Customer creation
+[ ] Customer validation
+[ ] Vehicle creation
+[ ] Car behavior
+[ ] SUV behavior
+[ ] Truck behavior
+[ ] Vehicle polymorphism
+[ ] Rental creation
+[ ] Invalid Rental
+[ ] Unavailable Vehicle
+[ ] Payment success
+[ ] Payment failure
+[ ] Notification success
+[ ] Notification failure
+[ ] Repository operations
+[ ] JSON persistence
+[ ] Database operations
+[ ] Complete Rental workflow
+[ ] Error handling
+
+[ ] Fix all failures
+[ ] Run pytest again
+[ ] All tests pass
+
+----------------------------------------------
+STATUS: [ ]
+----------------------------------------------
+
+
+==================================================
+PHASE 25 - FINAL ARCHITECTURE REVIEW
+==================================================
+
+Before marking the project complete,
+I must be able to explain:
+
+[ ] What is an ABC?
+[ ] Why is Vehicle an ABC?
+[ ] What is inheritance?
+[ ] What is method overriding?
+[ ] What is polymorphism?
+[ ] What is Protocol?
+[ ] What is Structural Typing?
+[ ] What is the difference between ABC and Protocol?
+[ ] What is Dependency Injection?
+[ ] Where did I use Dependency Injection?
+[ ] What is a Service?
+[ ] What is a Repository?
+[ ] Why do we use Repository Pattern?
+[ ] What is Dependency Inversion?
+[ ] Why do Services depend on Protocols?
+[ ] What is Mock?
+[ ] Why do we use Mock in tests?
+[ ] What is pytest fixture?
+[ ] What is pytest parametrization?
+[ ] What are custom exceptions?
+[ ] What is JSON persistence?
+[ ] What is SQL?
+[ ] What is SQLite?
+[ ] What are primary and foreign keys?
+[ ] What is logging?
+[ ] Why should business logic not be inside main.py?
+[ ] How does the complete application work?
+
+FINAL ARCHITECTURE:
+
+                         CLI
+                          |
+                          v
+                     SERVICES
+                          |
+          +---------------+---------------+
+          |               |               |
+          v               v               v
+      Repositories   Notification      Payment
+          |             Service         Service
+          |               |               |
+          v               v               v
+      Database       Protocol         Protocol
+                      |                 |
+                Email/SMS/Push     Card/Cash
+
+
+Vehicle Architecture:
+
+                    Vehicle (ABC)
+                         |
+             +-----------+-----------+
+             |           |           |
+             v           v           v
+            Car         SUV        Truck
+
+
+Repository Architecture:
+
+                    Repository (Protocol)
+                           |
+             +-------------+-------------+
+             |             |             |
+             v             v             v
+         InMemory         JSON          SQLite
+
+
+Notification Architecture:
+
+                Notification (Protocol)
+                         |
+          +--------------+--------------+
+          |              |              |
+          v              v              v
+        Email           SMS           Push
+                                       
+                    + WhatsApp
+
+
+Payment Architecture:
+
+               PaymentProcessor (Protocol)
+                         |
+               +---------+---------+
+               |                   |
+               v                   v
+             Cash                Card
+
+
+[ ] I can explain the entire architecture
+without looking at the source code.
+
+[ ] I can explain why each abstraction exists.
+
+[ ] I can explain the difference between
+inheritance-based polymorphism and
+Protocol-based polymorphism.
+
+[ ] I can build a similar project from scratch.
+
+
+----------------------------------------------
+STATUS: [ ]
+----------------------------------------------
+
+
+==================================================
+PROJECT COMPLETE
+==================================================
+
+[ ] ALL PHASES COMPLETED
+
+FINAL STATUS:
+
+[DONE]
+
+
+==================================================
+SKILLS COVERED
+==================================================
+
+Python Fundamentals
+[DONE]
+
+OOP
+[DONE]
+
+Classes & Objects
+[DONE]
+
+Dataclasses
+[DONE]
+
+Enums
+[DONE]
+
+UUID
+[DONE]
+
+Type Hints
+[DONE]
+
+Inheritance
+[DONE]
+
+ABC
+[DONE]
+
+abstractmethod
+[DONE]
+
+Method Overriding
+[DONE]
+
+Polymorphism
+[DONE]
+
+Protocol
+[DONE]
+
+Structural Typing
+[DONE]
+
+Dependency Injection
+[DONE]
+
+Dependency Inversion
+[DONE]
+
+Custom Exceptions
+[DONE]
+
+Service Layer
+[DONE]
+
+Repository Pattern
+[DONE]
+
+JSON
+[DONE]
+
+File I/O
+[DONE]
+
+SQLite
+[DONE]
+
+SQL
+[DONE]
+
+pytest
+[DONE]
+
+pytest.raises
+[DONE]
+
+pytest Fixtures
+[DONE]
+
+pytest Parametrization
+[DONE]
+
+Mocking
+[DONE]
+
+Logging
+[DONE]
+
+Refactoring
+[DONE]
+
+Clean Code
+[DONE]
+
+
+==================================================
+FINAL GOAL
+==================================================
+
+Build a medium-sized Python application
+without blindly following a tutorial.
+
+I should understand:
+
+WHAT I am building
+WHY I am building it
+HOW the components communicate
+WHY each abstraction exists
+HOW to test it
+HOW to change one component without
+breaking the entire system
+
+==================================================
+END
+==================================================

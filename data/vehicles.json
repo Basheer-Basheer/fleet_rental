@@ -1,0 +1,18 @@
+[
+    {
+        "id": "c14713a7-9c70-4413-9ea5-05c1adbf4747",
+        "manufacturer": "toyota",
+        "model": "camri",
+        "rate": 150,
+        "status": "AVAILABLE",
+        "type": "CAR"
+    },
+    {
+        "id": "68691c46-c898-4ced-b52d-275a2eb52822",
+        "manufacturer": "bmw",
+        "model": "m5",
+        "rate": 350,
+        "status": "AVAILABLE",
+        "type": "CAR"
+    }
+]
